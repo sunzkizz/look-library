@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LOOK Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Gloock&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="img/look-logo-new-plum.png">
+</head>
+<body>
+  <!-- Decorative background (not part of the app) -->
+<div class="decor" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="flower" viewBox="0 0 100 100">
+        <g fill="currentColor">
+          <ellipse cx="50" cy="25" rx="13" ry="22"/>
+          <ellipse cx="50" cy="25" rx="13" ry="22" transform="rotate(60 50 50)"/>
+          <ellipse cx="50" cy="25" rx="13" ry="22" transform="rotate(120 50 50)"/>
+          <ellipse cx="50" cy="25" rx="13" ry="22" transform="rotate(180 50 50)"/>
+          <ellipse cx="50" cy="25" rx="13" ry="22" transform="rotate(240 50 50)"/>
+          <ellipse cx="50" cy="25" rx="13" ry="22" transform="rotate(300 50 50)"/>
+        </g>
+        <circle cx="50" cy="50" r="11" fill="#FFF4E0"/>
+      </symbol>
+      <symbol id="sprig" viewBox="0 0 60 140">
+        <path d="M30 140 C26 100 36 60 30 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="18" cy="95" rx="9" ry="18" transform="rotate(-35 18 95)" fill="currentColor"/>
+        <ellipse cx="43" cy="70" rx="9" ry="18" transform="rotate(35 43 70)" fill="currentColor"/>
+        <ellipse cx="19" cy="45" rx="8" ry="16" transform="rotate(-30 19 45)" fill="currentColor"/>
+        <ellipse cx="40" cy="22" rx="7" ry="14" transform="rotate(30 40 22)" fill="currentColor"/>
+      </symbol>
+      <symbol id="clip" viewBox="0 0 40 100">
+        <path d="M14 80 V28 a10 10 0 0 1 20 0 V76 a16 16 0 0 1 -32 0 V36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="paper pp1"></div>
+  <div class="paper pp2"></div>
+  <div class="paper pp3"></div>
+
+  <svg class="clip c1"><use href="#clip"/></svg>
+  <svg class="clip c2"><use href="#clip"/></svg>
+
+  <svg class="flower f1"><use href="#flower"/></svg>
+  <svg class="flower f2"><use href="#flower"/></svg>
+  <svg class="flower f3"><use href="#flower"/></svg>
+  <svg class="flower f4"><use href="#flower"/></svg>
+
+  <svg class="sprig s1"><use href="#sprig"/></svg>
+  <svg class="sprig s2"><use href="#sprig"/></svg>
+</div>
+  <main class="folder">
+    <!-- Folder tab: logo + navigation -->
+    <header class="tab">
+      <img class="logo" src="img/look-logo-new-plum.png" alt="LOOK Library logo">
+      <nav class="nav" aria-label="Main">
+        <button class="nav-btn active" data-view="discover">Discover</button>
+        <button class="nav-btn" data-view="collection">My Collection <span id="navCount" class="badge">0</span></button>
+      </nav>
+    </header>
+
+    <div class="body">
+      <!-- DISCOVER VIEW (READ from Open Library) -->
+      <section id="view-discover" class="view">
+        <h1>Find your next <span class="script">Books</span></h1>
+        <form id="searchForm" class="search">
+          <select id="searchMode" aria-label="Search by">
+            <option value="q">Anything</option>
+            <option value="title">Title</option>
+            <option value="author">Author</option>
+          </select>
+          <input id="searchInput" type="search" placeholder="Try “the hobbit” or “tolkien”" required>
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <p id="resultsInfo" class="info" aria-live="polite">Search Open Library to start your shelf.</p>
+        <div class="shelf">
+          <div id="results" class="grid"></div>
+          <aside class="note">books I took my time with. Search, pick a status, and add them to your shelf.</aside>
+        </div>
+      </section>
+
+      <!-- COLLECTION VIEW (CREATE / UPDATE / DELETE on my backend) -->
+      <section id="view-collection" class="view" hidden>
+        <h1>My <span class="script">Shelf</span></h1>
+        <div id="filters" class="filters" role="group" aria-label="Filter by status">
+          <button class="chip active" data-status="All">All</button>
+          <button class="chip" data-status="Reading">Reading</button>
+          <button class="chip" data-status="Completed">Completed</button>
+          <button class="chip" data-status="Want to Read">Want to Read</button>
+        </div>
+        <div class="shelf">
+          <div id="collection" class="grid"></div>
+          <aside class="note" id="stats">0 books</aside>
+        </div>
+      </section>
+
+      <footer class="foot"><span>data from Open Library</span><span>✦ ♡ ✿</span><span>2026</span></footer>
+    </div>
+  </main>
+
+  <!-- Edit dialog (UPDATE) -->
+  <dialog id="editDialog">
+    <form id="editForm" method="dialog">
+      <h2>Edit book</h2>
+      <label>Title <input name="title" required></label>
+      <label>Author <input name="author"></label>
+      <label>Status
+        <select name="status">
+          <option>Want to Read</option><option>Reading</option><option>Completed</option>
+        </select>
+      </label>
+      <label>Rating (0–5) <input name="rating" type="number" min="0" max="5" step="1"></label>
+      <label>Notes <textarea name="notes" rows="3"></textarea></label>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="editCancel">Cancel</button>
+        <button class="btn" type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete confirmation (built into the page, no alert()) -->
+  <dialog id="deleteDialog">
+    <form method="dialog">
+      <h2>Remove this book?</h2>
+      <p id="deleteText"></p>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="deleteCancel">Keep it</button>
+        <button class="btn danger" type="button" id="deleteConfirm">Remove book</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
