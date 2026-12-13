@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "id": 1797187414225,
+    "workKey": "/works/OL111562W",
+    "title": "Rules of the game",
+    "author": "Nora Roberts",
+    "year": 1984,
+    "coverId": 6459685,
+    "status": "Want to Read",
+    "rating": 0,
+    "notes": ""
+  },
+  {
+    "id": 1797187431542,
+    "workKey": "/works/OL29253W",
+    "title": "Magic Steps (Circle Opens)",
+    "author": "Tamora Pierce",
+    "year": 2000,
+    "coverId": 5019780,
+    "status": "Reading",
+    "rating": 0,
+    "notes": ""
+  },
+  {
+    "id": 1797187447760,
+    "workKey": "/works/OL2668650W",
+    "title": "Mind Wide Open",
+    "author": "Steven Johnson",
+    "year": 2004,
+    "coverId": 473219,
+    "status": "Completed",
+    "rating": 0,
+    "notes": ""
+  }
+]
