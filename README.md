@@ -33,6 +33,6 @@ Collection name: LOOK Library (folders: Open Library, LOOK API).
 ## Team
 | Member               | Role                 |
 |---|---|
-| Ermi Shayne Cagadas  | | Ermi Shayne Cagadas  |API Testing & Backend/Documentation Developer          |
+| Ermi Shayne Cagadas  | API Testing & Backend/Documentation Developer          |
 | Sofia May Esmaya     | Project Lead & API Integration Developer           |
 | Zoe Anna Dalion      | Frontend Developer / UI Designer           |
